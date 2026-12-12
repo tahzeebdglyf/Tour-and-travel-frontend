@@ -80,7 +80,10 @@ import Bookings from "./pages/ActivitiesAttractions/Bookings";
 import AllBookings from "./pages/CabTransfers/AllBookings";
 import AddNewVehicle from "./pages/CabTransfers/AddNewVehicle";
 import Drivers from "./pages/CabTransfers/Drivers";
-// import FareSettings from "./pages/CabTransfers/FareSettings";
+import FareSettings from "./pages/CabTransfers/FareSettings";
+
+// Cruise Services
+import AllCruises from "./pages/CruiseManagement/AllCruises";
 
 function App() {
   return (
@@ -167,7 +170,14 @@ function App() {
           <Route path="/cab-transfers/all" element={<AllBookings />} />
           <Route path="/cab-transfers/add-vehicle" element={<AddNewVehicle />} />
           <Route path="/cab-transfers/drivers" element={<Drivers />} />
-          {/* <Route path="/cab-transfers/fare-settings" element={<FareSettings />} /> */}
+          <Route path="/cab-transfers/fare-settings" element={<FareSettings />} />
+
+          {/* Cruise Services */}
+          <Route path="/cruise/all" element={<AllCruises />} />
+          {/* <Route path="/cruise-services/add-cruise" element={<AddNewCruise />} />
+          <Route path="/cruise-services/schedules" element={<CruiseSchedules />} />
+          <Route path="/cruise-services/cabins" element={<CruiseCabins />} />
+          <Route path="/cruise-services/bookings" element={<CruiseBookings />} /> */}
         </Route>
 
 
