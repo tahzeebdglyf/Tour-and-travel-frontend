@@ -2,6 +2,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./pages/layouts/Layout";
 import Dashboard from "./pages/Superadmin/Superadmin";
 
+//Landing
+import Landing from "./pages/Customer/Landing/Landing";
+
 // Flights
 import AllFlights from "./pages/Flights/AllFlights";
 import AllRoutes from "./pages/Flights/AddRoute";
@@ -84,14 +87,18 @@ import FareSettings from "./pages/CabTransfers/FareSettings";
 
 // Cruise Services
 import AllCruises from "./pages/CruiseManagement/AllCruises";
+import AddNewCruise from "./pages/CruiseManagement/AddNewCruise";
+import CabinTypes from "./pages/CruiseManagement/CabinTypes";
+import Itineraries from "./pages/CruiseManagement/Itineraries";
+
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Landing />} />
         <Route element={<Layout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/Superadmin" element={<Dashboard />} />
+          <Route path="/Admin" element={<Dashboard />} />
 
           {/* Flights */}
           <Route path="/flights/all" element={<AllFlights />} />
@@ -174,12 +181,11 @@ function App() {
 
           {/* Cruise Services */}
           <Route path="/cruise/all" element={<AllCruises />} />
-          {/* <Route path="/cruise-services/add-cruise" element={<AddNewCruise />} />
-          <Route path="/cruise-services/schedules" element={<CruiseSchedules />} />
-          <Route path="/cruise-services/cabins" element={<CruiseCabins />} />
-          <Route path="/cruise-services/bookings" element={<CruiseBookings />} /> */}
-        </Route>
+          <Route path="/cruise/add" element={<AddNewCruise />} />
+          <Route path="/cruise/cabin-types" element={<CabinTypes />} />
+          <Route path="/cruise/itineraries" element={<Itineraries />} />
 
+        </Route>
 
 
       </Routes>

@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 
 const menuItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', path: '/Superadmin' },
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/Admin' },
   {
     icon: Plane, label: 'Flights', path: '',
     sub: [

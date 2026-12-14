@@ -56,7 +56,7 @@ function Navbar({ onToggleSidebar }) {
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-gray-200"
           />
           <div className="text-sm hidden sm:block">
-            <p className="font-semibold text-xs sm:text-sm leading-tight text-gray-800">Super Admin</p>
+            <p className="font-semibold text-xs sm:text-sm leading-tight text-gray-800"> Admin</p>
             <p className="text-green-500 text-[11px] flex items-center gap-1 mt-0.5">
               <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Online
             </p>
