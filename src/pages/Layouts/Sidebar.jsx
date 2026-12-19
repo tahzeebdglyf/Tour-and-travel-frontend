@@ -4,10 +4,9 @@ import {
   LayoutDashboard, Plane, Building2, Bus, Train, Package, Globe, FileText,
   DollarSign, ShieldCheck, MapPin, Car, Ship, Landmark, Building, Users,
   Wallet, TrendingUp, MessageSquare, ClipboardList, BarChart3, Megaphone,
-  Cog, Lock, Headphones, Settings, ChevronDown, X
+  Cog, Lock, Headphones, Settings, ChevronDown, X, User
 } from 'lucide-react'
-
-const menuItems = [
+const adminMenu = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/Admin' },
   {
     icon: Plane, label: 'Flights', path: '',
@@ -264,7 +263,115 @@ const menuItems = [
   },
 ]
 
-function Sidebar({ isOpen, onClose }) {
+const customerMenu = [
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/customer/dashboard' },
+  {
+    icon: Plane, label: 'Flights', path: '',
+    sub: [
+      { label: 'Search Flights', path: '/customer/flights/search' },
+      { label: 'My Flight Bookings', path: '/customer/flights/bookings' },
+    ]
+  },
+  {
+    icon: Building2, label: 'Hotels', path: '',
+    sub: [
+      { label: 'Search Hotels', path: '/customer/hotels/search' },
+      { label: 'My Hotel Bookings', path: '/customer/hotels/bookings' },
+    ]
+  },
+  {
+    icon: Bus, label: 'Bus', path: '',
+    sub: [
+      { label: 'Search Buses', path: '/customer/bus/search' },
+      { label: 'My Bus Tickets', path: '/customer/bus/bookings' },
+    ]
+  },
+  {
+    icon: Train, label: 'Train', path: '',
+    sub: [
+      { label: 'Search Trains', path: '/customer/train/search' },
+      { label: 'PNR Status', path: '/customer/train/pnr-status' },
+      { label: 'My Train Tickets', path: '/customer/train/bookings' },
+    ]
+  },
+  {
+    icon: Car, label: 'Cab & Transfers', path: '',
+    sub: [
+      { label: 'Book a Cab', path: '/customer/cab-transfers/book' },
+      { label: 'My Cab Bookings', path: '/customer/cab-transfers/bookings' },
+    ]
+  },
+  {
+    icon: MapPin, label: 'Activities & Attractions', path: '',
+    sub: [
+      { label: 'Explore Activities', path: '/customer/activities/explore' },
+      { label: 'My Activity Bookings', path: '/customer/activities/bookings' },
+    ]
+  },
+  {
+    icon: Package, label: 'Holiday Packages', path: '',
+    sub: [
+      { label: 'Browse Packages', path: '/customer/holiday-packages/browse' },
+      { label: 'My Package Bookings', path: '/customer/holiday-packages/bookings' },
+    ]
+  },
+  {
+    icon: Ship, label: 'Cruise', path: '',
+    sub: [
+      { label: 'Browse Cruises', path: '/customer/cruise/browse' },
+      { label: 'My Cruise Bookings', path: '/customer/cruise/bookings' },
+    ]
+  },
+  {
+    icon: Landmark, label: 'Hajj & Umrah', path: '',
+    sub: [
+      { label: 'Browse Packages', path: '/customer/hajj-umrah/browse' },
+      { label: 'My Bookings', path: '/customer/hajj-umrah/bookings' },
+    ]
+  },
+  {
+    icon: Globe, label: 'Visa Services', path: '',
+    sub: [
+      { label: 'Apply for Visa', path: '/customer/visa/apply' },
+      { label: 'Country Requirements', path: '/customer/visa/requirements' },
+      { label: 'Track Application', path: '/customer/visa/status' },
+    ]
+  },
+  {
+    icon: FileText, label: 'Passport Services', path: '',
+    sub: [
+      { label: 'New Application', path: '/customer/passport/new' },
+      { label: 'Renewal', path: '/customer/passport/renewal' },
+      { label: 'Track Application', path: '/customer/passport/status' },
+    ]
+  },
+  {
+    icon: DollarSign, label: 'Forex Services', path: '',
+    sub: [
+      { label: 'Currency Rates', path: '/customer/forex/rates' },
+      { label: 'Buy / Sell Forex', path: '/customer/forex/order' },
+      { label: 'My Forex Orders', path: '/customer/forex/orders' },
+    ]
+  },
+  {
+    icon: ShieldCheck, label: 'Travel Insurance', path: '',
+    sub: [
+      { label: 'Buy Insurance', path: '/customer/travel-insurance/plans' },
+      { label: 'My Policies', path: '/customer/travel-insurance/policies' },
+      { label: 'Claims', path: '/customer/travel-insurance/claims' },
+    ]
+  },
+  { icon: ClipboardList, label: 'My Bookings', path: '/customer/my-bookings' },
+  { icon: Wallet, label: 'My Wallet', path: '/customer/wallet' },
+  { icon: Megaphone, label: 'Offers', path: '/customer/offers' },
+  { icon: Headphones, label: 'Support', path: '/customer/support' },
+  { icon: User, label: 'My Profile', path: '/customer/profile' },
+]
+
+function Sidebar({ isOpen, onClose, role = 'admin' }) {
+  const isCustomer = role === 'customer'
+  const menuItems = isCustomer ? customerMenu : adminMenu
+
   const [openMenu, setOpenMenu] = useState(null)
   const location = useLocation()
 
@@ -276,7 +383,7 @@ function Sidebar({ isOpen, onClose }) {
     if (activeParentItem) {
       setOpenMenu(activeParentItem.label)
     }
-  }, [location.pathname])
+  }, [location.pathname, menuItems])
 
   const toggleMenu = (label) => {
     setOpenMenu(openMenu === label ? null : label)
@@ -303,7 +410,7 @@ function Sidebar({ isOpen, onClose }) {
             <h1 className="text-base font-bold leading-snug flex items-center gap-1">
               TOUR & TRAVEL <span className="text-blue-400">✈</span>
             </h1>
-            <p className="text-[11px] text-gray-400 mt-0.5">Admin Panel</p>
+            <p className="text-[11px] text-gray-400 mt-0.5">{isCustomer ? 'Customer Panel' : 'Admin Panel'}</p>
           </div>
 
           <button
@@ -316,7 +423,7 @@ function Sidebar({ isOpen, onClose }) {
         </div>
 
         <nav className="flex-1 overflow-y-auto py-2 pb-10 scrollbar-hide">
-          {menuItems.map((item, index) => {
+          {menuItems.map((item) => {
             const Icon = item.icon
             const isDropdownOpen = openMenu === item.label
             const hasSub = item.sub && item.sub.length > 0
@@ -326,7 +433,7 @@ function Sidebar({ isOpen, onClose }) {
               : location.pathname === item.path
 
             return (
-              <div key={index}>
+              <div key={item.label}>
                 <Link
                   to={item.path || '#'}
                   onClick={(e) => {
@@ -357,11 +464,11 @@ function Sidebar({ isOpen, onClose }) {
 
                 {hasSub && isDropdownOpen && (
                   <div className="bg-[#081733]">
-                    {item.sub.map((subItem, subIndex) => {
+                    {item.sub.map((subItem) => {
                       const isSubActive = location.pathname === subItem.path
                       return (
                         <Link
-                          key={subIndex}
+                          key={subItem.path}
                           to={subItem.path || '#'}
                           onClick={onClose}
                           className={`block pl-14 pr-5 py-2.5 text-[13px] cursor-pointer transition ${

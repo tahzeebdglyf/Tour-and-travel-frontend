@@ -1,6 +1,8 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Layout from "./pages/layouts/Layout";
 import Dashboard from "./pages/Superadmin/Superadmin";
+import CustomerDashboard from "./pages/Customer/Dashboard/CustomerDashboard";
+import { AuthProvider, useAuth } from "./auth/AuthContext";
 
 //Landing
 import Landing from "./pages/Customer/Landing/Landing";
@@ -91,13 +93,21 @@ import AddNewCruise from "./pages/CruiseManagement/AddNewCruise";
 import CabinTypes from "./pages/CruiseManagement/CabinTypes";
 import Itineraries from "./pages/CruiseManagement/Itineraries";
 
+function RequireRole({ role, children }) {
+  const { user } = useAuth();
+  return user?.role === role ? (children || <Outlet />) : <Navigate to="/" replace />;
+}
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route element={<Layout />}>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route element={<RequireRole role="customer"><Layout role="customer" /></RequireRole>}>
+            <Route path="/customer/dashboard" element={<CustomerDashboard />} />
+          </Route>
+          <Route element={<RequireRole role="admin"><Layout role="admin" /></RequireRole>}>
           <Route path="/Admin" element={<Dashboard />} />
 
           {/* Flights */}
@@ -185,10 +195,11 @@ function App() {
           <Route path="/cruise/cabin-types" element={<CabinTypes />} />
           <Route path="/cruise/itineraries" element={<Itineraries />} />
 
-        </Route>
+          </Route>
 
 
-      </Routes>
+        </Routes>
+      </AuthProvider>
 
 
 

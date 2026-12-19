@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Navbar from './Navbar'
 
-function Layout() {
+function Layout({ role = 'admin' }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const location = useLocation()
 
@@ -16,11 +16,13 @@ function Layout() {
     <div className="min-h-screen flex flex-col">
       {/* Fixed Navigation Bar */}
       <Navbar 
+        role={role}
         onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)} 
       />
 
       {/* Drawer Sidebar */}
       <Sidebar 
+        role={role}
         isOpen={isSidebarOpen} 
         onClose={() => setIsSidebarOpen(false)} 
       />
